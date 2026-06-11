@@ -1,0 +1,127 @@
+import FadeIn from './FadeIn';
+import ProjectCard from './ProjectCard';
+import { projects, initiative } from '../../lib/projectsData';
+import { Globe } from 'lucide-react';
+
+export default function ProjectsSection() {
+  return (
+    <>
+      {/* ── Featured Work ── */}
+      <section id="projects" className="relative bg-black py-[15vh] md:py-[20vh]">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+          <FadeIn>
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-6 h-px bg-white/30" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/40">Featured Work</span>
+            </div>
+            <h2
+              className="font-heading italic font-light text-white mb-16 md:mb-20"
+              style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)' }}
+            >
+              Projects <span className="text-white/25">/</span>
+            </h2>
+          </FadeIn>
+
+          {/* Featured project — full width row */}
+          <div className="mb-6 md:mb-8">
+            <ProjectCard project={projects[0]} index={0} featured={true} />
+          </div>
+
+          {/* Remaining projects — 3-col grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
+            {projects.slice(1).map((project, i) => (
+              <ProjectCard key={project.id} project={project} index={i + 1} />
+            ))}
+          </div>
+        </div>
+
+        <div className="absolute bottom-0 left-0 right-0 hairline" />
+      </section>
+
+      {/* ── Initiatives & Communities ── */}
+      <section id="initiatives" className="relative bg-black py-[12vh] md:py-[16vh]">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+          <FadeIn>
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-6 h-px bg-white/30" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/40">Initiatives & Communities</span>
+            </div>
+            <h2
+              className="font-heading italic font-light text-white mb-16 md:mb-20"
+              style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)' }}
+            >
+              Beyond Code <span className="text-white/25">/</span>
+            </h2>
+          </FadeIn>
+
+          {/* WizBo initiative card */}
+          <FadeIn delay={0.1}>
+            <div
+              className="group relative overflow-hidden rounded-sm p-10 md:p-14 cursor-default"
+              style={{
+                border: '1px solid rgba(255,255,255,0.07)',
+                background: 'rgba(255,255,255,0.02)',
+              }}
+            >
+              {/* Background glow */}
+              <div
+                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
+                style={{ background: 'radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.03) 0%, transparent 60%)' }}
+              />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 relative z-10">
+                {/* Left */}
+                <div>
+                  <div className="flex items-center gap-3 mb-8">
+                    <Globe className="w-4 h-4 text-white/30" strokeWidth={1.5} />
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/30">
+                      Initiative — Not a Product
+                    </span>
+                  </div>
+                  <h3
+                    className="font-heading italic font-light text-white mb-4"
+                    style={{ fontSize: 'clamp(2rem, 5vw, 4rem)' }}
+                  >
+                    {initiative.name}
+                  </h3>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/40 mb-8">
+                    {initiative.category}
+                  </p>
+                  <p className="font-body text-sm text-white/60 leading-relaxed max-w-md">
+                    {initiative.description}
+                  </p>
+                </div>
+
+                {/* Right: highlights */}
+                <div className="flex flex-col justify-center">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/30 mb-6">
+                    Key Activities
+                  </p>
+                  <ul className="space-y-4">
+                    {initiative.highlights.map((h, i) => (
+                      <li key={i} className="flex items-start gap-4">
+                        <span className="font-mono text-[10px] text-white/25 mt-1 shrink-0">
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
+                        <span className="font-body text-sm text-white/65 leading-relaxed">{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* Bottom tag line */}
+              <div className="absolute bottom-6 right-8">
+                <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/15">
+                  Community · Education · Impact
+                </span>
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+
+        <div className="absolute bottom-0 left-0 right-0 hairline" />
+      </section>
+    </>
+  );
+}
