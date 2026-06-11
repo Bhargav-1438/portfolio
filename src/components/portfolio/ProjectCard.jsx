@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 
 export default function ProjectCard({ project, index, featured = false }) {
   const navigate = useNavigate();
+  const [logoError, setLogoError] = useState(false);
 
   return (
     <motion.div
@@ -36,27 +38,67 @@ export default function ProjectCard({ project, index, featured = false }) {
           style={{ boxShadow: 'inset 0 0 60px rgba(255,255,255,0.04)' }}
         />
 
-        {/* Project name centered in block */}
-        <div className="w-full h-full flex flex-col items-center justify-center gap-2 p-6">
-          <span
-            className="font-heading italic font-light text-center transition-transform duration-500 group-hover:scale-105 leading-tight"
-            style={{
-              fontSize: featured ? 'clamp(1.4rem, 3vw, 2.6rem)' : 'clamp(1rem, 2vw, 1.6rem)',
-              color: 'rgba(255,255,255,0.80)',
-            }}
-          >
-            {project.name}
-          </span>
-          {project.microDescription && (
-            <span
-              className="font-mono uppercase tracking-[0.12em] text-center leading-snug"
-              style={{
-                fontSize: featured ? '10px' : '9px',
-                color: 'rgba(255,255,255,0.28)',
-              }}
-            >
-              {project.microDescription}
-            </span>
+        {/* Project content inside block */}
+        <div className="w-full h-full flex flex-col items-center justify-center p-6">
+          {project.logo && !logoError ? (
+            <div className="flex flex-col items-center justify-center gap-4 w-full">
+              {/* Logo centerpiece */}
+              <div className="h-16 w-full flex items-center justify-center">
+                <img
+                  src={project.logo}
+                  alt={`${project.name} logo`}
+                  className="max-h-full max-w-[60%] object-contain"
+                  onError={() => setLogoError(true)}
+                />
+              </div>
+              {/* Text metadata */}
+              <div className="flex flex-col items-center gap-1.5">
+                <span
+                  className="font-heading italic font-light text-center transition-transform duration-500 group-hover:scale-105 leading-tight"
+                  style={{
+                    fontSize: featured ? 'clamp(1.2rem, 2.5vw, 2.2rem)' : 'clamp(0.95rem, 1.8vw, 1.4rem)',
+                    color: 'rgba(255,255,255,0.85)',
+                  }}
+                >
+                  {project.name}
+                </span>
+                {project.microDescription && (
+                  <span
+                    className="font-mono uppercase tracking-[0.12em] text-center leading-snug"
+                    style={{
+                      fontSize: featured ? '9px' : '8px',
+                      color: 'rgba(255,255,255,0.35)',
+                    }}
+                  >
+                    {project.microDescription}
+                  </span>
+                )}
+              </div>
+            </div>
+          ) : (
+            // Typography-only fallback layout (original)
+            <div className="flex flex-col items-center gap-2">
+              <span
+                className="font-heading italic font-light text-center transition-transform duration-500 group-hover:scale-105 leading-tight"
+                style={{
+                  fontSize: featured ? 'clamp(1.4rem, 3vw, 2.6rem)' : 'clamp(1rem, 2vw, 1.6rem)',
+                  color: 'rgba(255,255,255,0.80)',
+                }}
+              >
+                {project.name}
+              </span>
+              {project.microDescription && (
+                <span
+                  className="font-mono uppercase tracking-[0.12em] text-center leading-snug"
+                  style={{
+                    fontSize: featured ? '10px' : '9px',
+                    color: 'rgba(255,255,255,0.28)',
+                  }}
+                >
+                  {project.microDescription}
+                </span>
+              )}
+            </div>
           )}
         </div>
 

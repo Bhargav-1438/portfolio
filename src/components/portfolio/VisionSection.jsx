@@ -57,9 +57,8 @@ export default function VisionSection() {
         <div className="mt-8 md:mt-12">
           <FadeIn delay={0.3}>
             <h2
-              className="font-heading font-light text-white uppercase tracking-[0.02em]"
-              style={{ fontSize: 'clamp(2.5rem, 8vw, 9rem)' }}>
-              
+              className="font-heading font-light text-white uppercase tracking-[0.02em] md:whitespace-nowrap"
+              style={{ fontSize: 'clamp(2rem, 5.2vw, 5.8rem)' }}>
               Ideas Into Existence
             </h2>
           </FadeIn>

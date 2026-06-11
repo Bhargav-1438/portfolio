@@ -3,7 +3,7 @@ import ParallaxImage from './ParallaxImage';
 
 const TABLET_IMG = '/images/tablet.png';
 const LAPTOP_IMG = '/images/laptop.png';
-const SKETCH_IMG = '/images/sketch.png';
+const SKETCH_IMG = '/images/sketch.jpg';
 const EXECUTION_IMG = '/images/execution.png';
 
 const steps = [

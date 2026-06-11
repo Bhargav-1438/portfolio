@@ -48,14 +48,14 @@ const contactLinks = [
     icon: Linkedin,
     label: 'LinkedIn',
     value: 'linkedin.com/in/bhargav-tanniru',
-    href: 'https://linkedin.com/in/bhargav-tanniru',
+    href: 'https://www.linkedin.com/in/bhargav-tanniru/',
     description: 'Connect professionally',
   },
   {
     icon: Github,
     label: 'GitHub',
     value: 'github.com/bhargavtanniru',
-    href: 'https://github.com/bhargavtanniru',
+    href: 'https://github.com/Bhargav-1438',
     description: 'See my code',
   },
 ];

@@ -132,14 +132,29 @@ export default function ProjectDetail() {
           </FadeIn>
         </div>
 
-        {/* Screenshots placeholder */}
+        {/* Screenshots / Gallery */}
         <FadeIn>
           <SectionLabel>Screenshots / Gallery</SectionLabel>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-24 md:mb-32">
-            {[1, 2, 3].map((n) => (
-              <PlaceholderBox key={n} label={`Screenshot ${n}`} IconComponent={null} />
-            ))}
-          </div>
+          {project.images && project.images.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-24 md:mb-32">
+              {project.images.map((src, idx) => (
+                <div
+                  key={idx}
+                  className="relative overflow-hidden rounded-sm border border-white/10 group aspect-[4/3] bg-white/[0.02]"
+                >
+                  <img
+                    src={src}
+                    alt={`${project.name} Screenshot ${idx + 1}`}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="mb-24 md:mb-32">
+              <PlaceholderBox label="Screenshots Gallery Coming Soon" IconComponent={null} />
+            </div>
+          )}
         </FadeIn>
 
         {/* Key features */}
@@ -190,14 +205,79 @@ export default function ProjectDetail() {
           </FadeIn>
         </div>
 
+        {/* Key Metrics */}
+        {project.metrics && project.metrics.length > 0 && (
+          <FadeIn>
+            <SectionLabel>Key Metrics & Impact</SectionLabel>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-24 md:mb-32">
+              {project.metrics.map((metric, idx) => (
+                <div
+                  key={idx}
+                  className="px-6 py-8 rounded-sm text-center border border-white/10 bg-white/[0.02]"
+                >
+                  <p className="font-heading italic font-light text-white mb-2" style={{ fontSize: 'clamp(1.8rem, 3.5vw, 3rem)' }}>
+                    {metric.value}
+                  </p>
+                  <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/45">
+                    {metric.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </FadeIn>
+        )}
+
         <div className="hairline mb-16" />
 
         {/* Links */}
         <FadeIn>
           <SectionLabel>Links</SectionLabel>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <PlaceholderBox label="GitHub — Coming Soon" IconComponent={Github} />
-            <PlaceholderBox label="Live Demo — Coming Soon" IconComponent={ExternalLink} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {project.github ? (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-3 py-10 rounded-sm group transition-all duration-300 hover:bg-white/5 border border-white/10 bg-white/[0.02]"
+              >
+                <Github className="w-4 h-4 text-white/50 group-hover:text-white transition-colors duration-300" strokeWidth={1.5} />
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/60 group-hover:text-white transition-colors duration-300">
+                  View Source on GitHub
+                </span>
+              </a>
+            ) : (
+              <div
+                className="flex items-center justify-center gap-3 py-10 rounded-sm border border-white/5 bg-white/[0.01] opacity-50 cursor-not-allowed"
+              >
+                <Github className="w-4 h-4 text-white/20" strokeWidth={1.5} />
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/20">
+                  GitHub Code — Coming Soon
+                </span>
+              </div>
+            )}
+
+            {project.demo ? (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-3 py-10 rounded-sm group transition-all duration-300 hover:bg-white/5 border border-white/10 bg-white/[0.02]"
+              >
+                <ExternalLink className="w-4 h-4 text-white/50 group-hover:text-white transition-colors duration-300" strokeWidth={1.5} />
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/60 group-hover:text-white transition-colors duration-300">
+                  Visit Live Project
+                </span>
+              </a>
+            ) : (
+              <div
+                className="flex items-center justify-center gap-3 py-10 rounded-sm border border-white/5 bg-white/[0.01] opacity-50 cursor-not-allowed"
+              >
+                <ExternalLink className="w-4 h-4 text-white/20" strokeWidth={1.5} />
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/20">
+                  Live Demo — Coming Soon
+                </span>
+              </div>
+            )}
           </div>
         </FadeIn>
 

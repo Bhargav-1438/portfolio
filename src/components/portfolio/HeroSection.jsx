@@ -1,12 +1,40 @@
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Download } from 'lucide-react';
+import { useToast } from "@/components/ui/use-toast";
 
-const HERO_PORTRAIT = '/images/hero_portrait.png';
+const HERO_PORTRAIT = '/images/hero_portrait.jpeg';
 
 export default function HeroSection() {
+  const { toast } = useToast();
+  const [cvAvailable, setCvAvailable] = useState(true);
+
+  useEffect(() => {
+    fetch('/cv-bhargav-tanniru.pdf', { method: 'HEAD' })
+      .then((res) => {
+        if (res.status === 404 || !res.ok) {
+          setCvAvailable(false);
+        }
+      })
+      .catch(() => {
+        setCvAvailable(false);
+      });
+  }, []);
+
   const handleScrollToProjects = () => {
     const el = document.querySelector('#projects');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleDownloadCV = (e) => {
+    if (!cvAvailable) {
+      e.preventDefault();
+      toast({
+        title: "CV Currently Updating",
+        description: "The CV document is currently being updated. Please check back soon or contact me directly!",
+        variant: "default",
+      });
+    }
   };
 
   return (
@@ -88,26 +116,32 @@ export default function HeroSection() {
               <a
                 href="/cv-bhargav-tanniru.pdf"
                 download
+                onClick={handleDownloadCV}
                 className="flex items-center gap-3 px-6 py-3 group cursor-pointer"
                 style={{
-                  border: '1px solid rgba(255,255,255,0.25)',
+                  border: cvAvailable ? '1px solid rgba(255,255,255,0.25)' : '1px dashed rgba(255,255,255,0.15)',
                   background: 'rgba(255,255,255,0.05)',
                   backdropFilter: 'blur(12px)',
                   WebkitBackdropFilter: 'blur(12px)',
                   transition: 'border-color 0.3s, background 0.3s',
+                  opacity: cvAvailable ? 1 : 0.6,
                 }}
                 onMouseEnter={e => {
-                  e.currentTarget.style.borderColor = 'rgba(255,255,255,0.5)';
-                  e.currentTarget.style.background = 'rgba(255,255,255,0.09)';
+                  if (cvAvailable) {
+                    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.5)';
+                    e.currentTarget.style.background = 'rgba(255,255,255,0.09)';
+                  }
                 }}
                 onMouseLeave={e => {
-                  e.currentTarget.style.borderColor = 'rgba(255,255,255,0.25)';
-                  e.currentTarget.style.background = 'rgba(255,255,255,0.05)';
+                  if (cvAvailable) {
+                    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.25)';
+                    e.currentTarget.style.background = 'rgba(255,255,255,0.05)';
+                  }
                 }}
               >
                 <Download className="w-3.5 h-3.5 text-white/70" />
                 <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/80">
-                  Download CV
+                  {cvAvailable ? "Download CV" : "CV Updating"}
                 </span>
               </a>
 

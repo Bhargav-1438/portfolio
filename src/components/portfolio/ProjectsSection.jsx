@@ -78,12 +78,24 @@ export default function ProjectsSection() {
                       Initiative — Not a Product
                     </span>
                   </div>
-                  <h3
-                    className="font-heading italic font-light text-white mb-4"
-                    style={{ fontSize: 'clamp(2rem, 5vw, 4rem)' }}
-                  >
-                    {initiative.name}
-                  </h3>
+                  <div className="flex items-center gap-4 mb-4">
+                    {initiative.logo && (
+                      <div className="h-10 w-10 shrink-0 flex items-center justify-center border border-white/10 rounded-sm bg-white/[0.02] p-1.5">
+                        <img
+                          src={initiative.logo}
+                          alt={`${initiative.name} logo`}
+                          className="max-h-full max-w-full object-contain"
+                          onError={(e) => e.currentTarget.style.display = 'none'}
+                        />
+                      </div>
+                    )}
+                    <h3
+                      className="font-heading italic font-light text-white"
+                      style={{ fontSize: 'clamp(2rem, 5vw, 4rem)' }}
+                    >
+                      {initiative.name}
+                    </h3>
+                  </div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/40 mb-8">
                     {initiative.category}
                   </p>
