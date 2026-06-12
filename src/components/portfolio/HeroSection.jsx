@@ -10,7 +10,7 @@ export default function HeroSection() {
   const [cvAvailable, setCvAvailable] = useState(true);
 
   useEffect(() => {
-    fetch('/cv-bhargav-tanniru.pdf', { method: 'HEAD' })
+    fetch('/Bhargav_Tanniru_CV.pdf', { method: 'HEAD' })
       .then((res) => {
         if (res.status === 404 || !res.ok) {
           setCvAvailable(false);
@@ -114,7 +114,7 @@ export default function HeroSection() {
             >
               {/* Primary: Download CV */}
               <a
-                href="/cv-bhargav-tanniru.pdf"
+                href="/Bhargav_Tanniru_CV.pdf"
                 download
                 onClick={handleDownloadCV}
                 className="flex items-center gap-3 px-6 py-3 group cursor-pointer"
