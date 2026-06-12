@@ -102,12 +102,31 @@ export default function ProjectsSection() {
                   <p className="font-body text-sm text-white/60 leading-relaxed max-w-md">
                     {initiative.description}
                   </p>
+                  {initiative.impact && (
+                    <p className="font-body text-xs text-white/40 leading-relaxed max-w-md mt-4">
+                      {initiative.impact}
+                    </p>
+                  )}
+                  {initiative.metrics && initiative.metrics.length > 0 && (
+                    <div className="grid grid-cols-2 gap-4 mt-8 pt-6 border-t border-white/[0.06] max-w-md">
+                      {initiative.metrics.map((metric, idx) => (
+                        <div key={idx} className="flex flex-col">
+                          <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/30 mb-0.5">
+                            {metric.label}
+                          </span>
+                          <span className="font-heading italic font-light text-white text-base animate-pulse-once">
+                            {metric.value}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* Right: highlights */}
                 <div className="flex flex-col justify-center">
                   <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/30 mb-6">
-                    Key Activities
+                    {initiative.highlightsLabel || "Key Activities"}
                   </p>
                   <ul className="space-y-4">
                     {initiative.highlights.map((h, i) => (
