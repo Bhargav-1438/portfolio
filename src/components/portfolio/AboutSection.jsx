@@ -1,68 +1,83 @@
 import FadeIn from './FadeIn';
-import ParallaxImage from './ParallaxImage';
-
-const CODE_IMAGE = '/images/code.png';
 
 export default function AboutSection() {
   return (
     <section id="about" className="relative bg-black py-[15vh] md:py-[20vh] overflow-hidden">
-      {/* section number removed — handled by SideNav */}
-
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20">
-          {/* Left: Image + Title */}
-          <div className="relative">
-            <FadeIn direction="left">
-              <div className="relative">
-                <ParallaxImage
-                  src={CODE_IMAGE}
-                  alt="Code editor"
-                  className="w-full h-[300px] md:h-[450px] rounded-none"
-                  speed={0.08}
-                />
-                <h2
-                  className="font-heading italic font-light text-white mt-6"
-                  style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)' }}
-                >
-                  About Me
-                </h2>
-              </div>
-            </FadeIn>
+      <div className="max-w-[1200px] mx-auto px-6 md:px-10">
+        
+        {/* Section Label */}
+        <FadeIn>
+          <div className="flex items-center gap-3 mb-16 md:mb-24">
+            <span className="w-8 h-px bg-white/30" />
+            <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/40">
+              Builder's Mindset
+            </span>
           </div>
+        </FadeIn>
 
-          {/* Right: Content */}
-          <div className="space-y-8">
-            <FadeIn delay={0.1}>
-              <div className="inline-block border border-white/20 rounded-full px-6 py-2 mb-4">
-                <span className="font-mono text-xs uppercase tracking-[0.15em] text-white/60">What I Do</span>
-              </div>
-            </FadeIn>
-
-            <FadeIn delay={0.2}>
-              <p className="font-body text-base text-white/80 leading-relaxed mb-4">
-                I don't just use AI tools—I build with them from day one. From student communities and educational initiatives to AI-powered products and urban analytics platforms, I focus on turning ideas into working systems that solve real problems.
+        {/* Large Typographic Statements Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-16 md:gap-y-28">
+          
+          {/* Statement 1 */}
+          <FadeIn delay={0.1}>
+            <div className="group space-y-4">
+              <h3 
+                className="font-heading italic font-light text-white group-hover:text-white/90 transition-colors duration-300 leading-[1.1]"
+                style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)' }}
+              >
+                "I build before I'm ready."
+              </h3>
+              <p className="font-body text-xs md:text-sm text-white/50 leading-relaxed max-w-[420px]">
+                Drafting architectures, testing endpoints, and writing code before seeking permission. Execution is the best validator.
               </p>
-              <p className="font-body text-base text-white/80 leading-relaxed">
-                My approach is simple: move fast, validate quickly, and ship solutions that create measurable impact.
-              </p>
-            </FadeIn>
+            </div>
+          </FadeIn>
 
-            <FadeIn delay={0.3}>
-              <div className="relative w-full overflow-hidden">
-                <div className="flex gap-2.5 overflow-x-auto no-scrollbar py-1">
-                  {['Python', 'React', 'JavaScript', 'Prompt Engineering', 'AI Prototyping', 'LLMs', 'RAG', 'Supabase', 'Firebase', 'Streamlit', 'GitHub', 'Vercel'].map((tag, i) => (
-                    <span
-                      key={i}
-                      className="font-mono text-[10px] uppercase tracking-wider text-white/70 px-4 py-2 rounded-none whitespace-nowrap"
-                      style={{ border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.02)' }}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </FadeIn>
-          </div>
+          {/* Statement 2 */}
+          <FadeIn delay={0.2}>
+            <div className="group space-y-4">
+              <h3 
+                className="font-heading italic font-light text-white group-hover:text-white/90 transition-colors duration-300 leading-[1.1]"
+                style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)' }}
+              >
+                "I use AI as a lever."
+              </h3>
+              <p className="font-body text-xs md:text-sm text-white/50 leading-relaxed max-w-[420px]">
+                Amplifying productivity, coding faster, and scaling concepts into functional software.
+              </p>
+            </div>
+          </FadeIn>
+
+          {/* Statement 3 */}
+          <FadeIn delay={0.3}>
+            <div className="group space-y-4">
+              <h3 
+                className="font-heading italic font-light text-white group-hover:text-white/90 transition-colors duration-300 leading-[1.1]"
+                style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)' }}
+              >
+                "I solve problems that annoy me."
+              </h3>
+              <p className="font-body text-xs md:text-sm text-white/50 leading-relaxed max-w-[420px]">
+                Turning daily friction and student challenges into automation pipelines.
+              </p>
+            </div>
+          </FadeIn>
+
+          {/* Statement 4 */}
+          <FadeIn delay={0.4}>
+            <div className="group space-y-4">
+              <h3 
+                className="font-heading italic font-light text-white group-hover:text-white/90 transition-colors duration-300 leading-[1.1]"
+                style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)' }}
+              >
+                "I turn ideas into working systems."
+              </h3>
+              <p className="font-body text-xs md:text-sm text-white/50 leading-relaxed max-w-[420px]">
+                No empty ideas. I build prototypes that run, validate, and scale.
+              </p>
+            </div>
+          </FadeIn>
+
         </div>
       </div>
 
