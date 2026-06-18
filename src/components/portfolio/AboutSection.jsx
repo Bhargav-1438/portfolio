@@ -1,84 +1,257 @@
+import { useState, useEffect } from 'react';
 import FadeIn from './FadeIn';
+
+// Simple CountUp helper for large metrics
+function CountUp({ target, suffix, duration = 1600 }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    let startTime = null;
+    let frameId = null;
+
+    const animate = (timestamp) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      // Cubic ease-out
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.round(eased * target));
+
+      if (progress < 1) {
+        frameId = requestAnimationFrame(animate);
+      }
+    };
+
+    frameId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frameId);
+  }, [target, duration]);
+
+  return (
+    <span>
+      {count}{suffix}
+    </span>
+  );
+}
+
+const Row1Tags = [
+  'Prompt Engineering', 'LLMs', 'RAG', 'AI Agents', 'Automation', 'AI Product Design', 'Human-AI Interaction'
+];
+const Row2Tags = [
+  'React', 'Python', 'Node.js', 'Supabase', 'OpenAI', 'Tailwind', 'Framer Motion', 'Twilio', 'Vercel'
+];
 
 export default function AboutSection() {
   return (
     <section id="about" className="relative bg-black py-[15vh] md:py-[20vh] overflow-hidden">
-      <div className="max-w-[1200px] mx-auto px-6 md:px-10">
+      
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
         
-        {/* Section Label */}
-        <FadeIn>
-          <div className="flex items-center gap-3 mb-16 md:mb-24">
-            <span className="w-8 h-px bg-white/30" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/40">
-              Builder's Mindset
-            </span>
-          </div>
-        </FadeIn>
-
-        {/* Large Typographic Statements Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-16 md:gap-y-28">
+        {/* Block 1: Identity, Headline & Stats */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 mb-24 md:mb-36">
           
-          {/* Statement 1 */}
-          <FadeIn delay={0.1}>
-            <div className="group space-y-4">
-              <h3 
-                className="font-heading italic font-light text-white group-hover:text-white/90 transition-colors duration-300 leading-[1.1]"
-                style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)' }}
-              >
-                "I build before I'm ready."
-              </h3>
-              <p className="font-body text-xs md:text-sm text-white/50 leading-relaxed max-w-[420px]">
-                Drafting architectures, testing endpoints, and writing code before seeking permission. Execution is the best validator.
-              </p>
-            </div>
-          </FadeIn>
+          {/* Left: Headline & Bio (7 cols) */}
+          <div className="lg:col-span-7 space-y-8">
+            <FadeIn>
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-px bg-white/30" />
+                <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/40">
+                  Builder's Mindset
+                </span>
+              </div>
+            </FadeIn>
 
-          {/* Statement 2 */}
-          <FadeIn delay={0.2}>
-            <div className="group space-y-4">
-              <h3 
-                className="font-heading italic font-light text-white group-hover:text-white/90 transition-colors duration-300 leading-[1.1]"
-                style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)' }}
+            <FadeIn delay={0.1}>
+              <h2 
+                className="font-heading italic font-light text-white leading-[0.95] tracking-[-0.01em]"
+                style={{ fontSize: 'clamp(3rem, 7vw, 6.5rem)' }}
               >
-                "I use AI as a lever."
-              </h3>
-              <p className="font-body text-xs md:text-sm text-white/50 leading-relaxed max-w-[420px]">
-                Amplifying productivity, coding faster, and scaling concepts into functional software.
-              </p>
-            </div>
-          </FadeIn>
+                More builder than programmer.
+              </h2>
+            </FadeIn>
 
-          {/* Statement 3 */}
-          <FadeIn delay={0.3}>
-            <div className="group space-y-4">
-              <h3 
-                className="font-heading italic font-light text-white group-hover:text-white/90 transition-colors duration-300 leading-[1.1]"
-                style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)' }}
-              >
-                "I solve problems that annoy me."
-              </h3>
-              <p className="font-body text-xs md:text-sm text-white/50 leading-relaxed max-w-[420px]">
-                Turning daily friction and student challenges into automation pipelines.
-              </p>
-            </div>
-          </FadeIn>
+            <FadeIn delay={0.2}>
+              <div className="space-y-6 font-body text-base text-white/70 leading-relaxed max-w-[580px]">
+                <p>
+                  B.Tech CSE student at VVIT, entering 3rd year.
+                </p>
+                <p>
+                  I don't wait until I'm ready. I start, figure things out while moving, and ship before perfect.
+                </p>
+                <p>
+                  AI isn't a topic to me. It's the tool I reach for first.
+                </p>
+              </div>
+            </FadeIn>
 
-          {/* Statement 4 */}
-          <FadeIn delay={0.4}>
-            <div className="group space-y-4">
-              <h3 
-                className="font-heading italic font-light text-white group-hover:text-white/90 transition-colors duration-300 leading-[1.1]"
-                style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)' }}
-              >
-                "I turn ideas into working systems."
-              </h3>
-              <p className="font-body text-xs md:text-sm text-white/50 leading-relaxed max-w-[420px]">
-                No empty ideas. I build prototypes that run, validate, and scale.
-              </p>
+            {/* Identity tags */}
+            <FadeIn delay={0.3}>
+              <div className="flex flex-wrap gap-2 pt-4">
+                {[
+                  'Builder',
+                  'AI Product Developer',
+                  'Community Creator',
+                  'Educator',
+                  'Rapid Prototyper',
+                  'Problem Solver'
+                ].map((tag) => (
+                  <span
+                    key={tag}
+                    className="font-mono text-[10px] uppercase tracking-wider text-white/60 px-3.5 py-2"
+                    style={{ border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.02)' }}
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </FadeIn>
+          </div>
+
+          {/* Right: Stats (5 cols) */}
+          <div className="lg:col-span-5 flex flex-col justify-center">
+            <div className="grid grid-cols-2 gap-x-8 gap-y-12">
+              
+              {/* Stat 1 */}
+              <FadeIn delay={0.1} className="space-y-2">
+                <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
+                  <CountUp target={7} suffix="+" />
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Projects Built</span>
+              </FadeIn>
+
+              {/* Stat 2 */}
+              <FadeIn delay={0.2} className="space-y-2">
+                <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
+                  <CountUp target={170} suffix="+" />
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Students Reached</span>
+              </FadeIn>
+
+              {/* Stat 3 */}
+              <FadeIn delay={0.3} className="space-y-2">
+                <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
+                  <CountUp target={100} suffix="+" />
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Volunteers Managed</span>
+              </FadeIn>
+
+              {/* Stat 4 */}
+              <FadeIn delay={0.4} className="space-y-2">
+                <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
+                  <CountUp target={2} suffix="+" />
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Years Building</span>
+              </FadeIn>
+
             </div>
-          </FadeIn>
+          </div>
 
         </div>
+
+        {/* Block 2: Build Process (Workflow) */}
+        <div className="mb-24 md:mb-36">
+          <FadeIn>
+            <div className="flex items-center gap-3 mb-12 md:mb-16">
+              <span className="w-8 h-px bg-white/30" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/40">
+                Build Process
+              </span>
+            </div>
+          </FadeIn>
+
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
+            {[
+              { num: '01', title: 'Find the problem', desc: 'Gets annoyed by something real' },
+              { num: '02', title: 'Get obsessed', desc: "Can't stop thinking about the solution" },
+              { num: '03', title: 'Build fast', desc: 'Prototype before fully prepared' },
+              { num: '04', title: 'Test with people', desc: 'Real users. Real feedback.' },
+              { num: '05', title: 'Ship it', desc: 'Before perfect. Improve later.' }
+            ].map((step, idx) => (
+              <FadeIn key={step.num} delay={idx * 0.1}>
+                <div 
+                  className="space-y-4 px-6 py-8 rounded-none border border-white/5 bg-white/[0.01] hover:border-white/10 transition-colors duration-300"
+                >
+                  <span className="font-heading italic text-white/30 block" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.5rem)' }}>
+                    {step.num}
+                  </span>
+                  <h4 className="font-body text-sm font-semibold text-white/90">
+                    {step.title}
+                  </h4>
+                  <p className="font-body text-xs text-white/50 leading-relaxed">
+                    {step.desc}
+                  </p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+
+        {/* Block 3: AI Philosophy */}
+        <div className="mb-24 md:mb-36">
+          <FadeIn>
+            <div className="relative px-8 py-10 md:px-12 md:py-14 border border-white/10 rounded-none bg-white/[0.01] overflow-hidden group">
+              {/* Radial subtle hover gradient */}
+              <div 
+                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none"
+                style={{ background: 'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.015) 0%, transparent 80%)' }}
+              />
+              <div className="max-w-3xl">
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/35 mb-6 block">AI Philosophy</span>
+                <h3 className="font-heading italic font-light text-white mb-6 leading-none" style={{ fontSize: 'clamp(2.4rem, 5vw, 4rem)' }}>
+                  AI is not a topic.<br />
+                  <span className="text-white/60">AI is a lever.</span>
+                </h3>
+                <p className="font-body text-sm md:text-base text-white/70 leading-relaxed">
+                  I use it to learn faster, build faster, validate ideas faster, and turn concepts into working systems.
+                </p>
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+
+        {/* Block 4: Skills Marquee Tickers */}
+        <div className="space-y-6 overflow-hidden">
+          <FadeIn>
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/35 block mb-4">Core Leverages</span>
+          </FadeIn>
+
+          {/* Row 1 ticker: scrolls left */}
+          <FadeIn delay={0.1}>
+            <div className="relative w-full overflow-hidden select-none flex">
+              <div className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-black to-transparent z-10 pointer-events-none" />
+              <div className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-black to-transparent z-10 pointer-events-none" />
+              
+              <div className="animate-marquee gap-3">
+                {[...Row1Tags, ...Row1Tags].map((tag, i) => (
+                  <span
+                    key={i}
+                    className="font-mono text-[10px] uppercase tracking-wider text-white/70 px-4 py-2 border border-white/5 bg-white/[0.01] whitespace-nowrap mx-1.5"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </FadeIn>
+
+          {/* Row 2 ticker: scrolls right */}
+          <FadeIn delay={0.2}>
+            <div className="relative w-full overflow-hidden select-none flex">
+              <div className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-black to-transparent z-10 pointer-events-none" />
+              <div className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-black to-transparent z-10 pointer-events-none" />
+              
+              <div className="animate-marquee-reverse gap-3">
+                {[...Row2Tags, ...Row2Tags].map((tag, i) => (
+                  <span
+                    key={i}
+                    className="font-mono text-[10px] uppercase tracking-wider text-white/70 px-4 py-2 border border-white/5 bg-white/[0.01] whitespace-nowrap mx-1.5"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 hairline" />
