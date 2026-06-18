@@ -118,13 +118,13 @@ export default function AboutSection() {
                 <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
                   <CountUp target={7} suffix="+" isActive={isInView} />
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Projects Built</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Projects Shipped</span>
               </FadeIn>
 
               {/* Stat 2 */}
               <FadeIn delay={0.2} className="space-y-2">
                 <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
-                  <CountUp target={170} suffix="+" isActive={isInView} />
+                  <CountUp target={200} suffix="+" isActive={isInView} />
                 </span>
                 <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Students Reached</span>
               </FadeIn>
@@ -132,17 +132,17 @@ export default function AboutSection() {
               {/* Stat 3 */}
               <FadeIn delay={0.3} className="space-y-2">
                 <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
-                  <CountUp target={100} suffix="+" isActive={isInView} />
+                  <CountUp target={2} suffix="+" isActive={isInView} />
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Volunteers Managed</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Communities Built</span>
               </FadeIn>
 
               {/* Stat 4 */}
               <FadeIn delay={0.4} className="space-y-2">
                 <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
-                  <CountUp target={5} suffix="" isActive={isInView} />
+                  <CountUp target={2} suffix="+" isActive={isInView} />
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Schools Reached</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Years Building</span>
               </FadeIn>
 
             </div>

@@ -22,15 +22,10 @@ export default function ProjectsSection() {
             </h2>
           </FadeIn>
 
-          {/* Featured project — full width row */}
-          <div className="mb-6 md:mb-8">
-            <ProjectCard project={projects[0]} index={0} featured={true} />
-          </div>
-
-          {/* Remaining projects — 3-col grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
-            {projects.slice(1).map((project, i) => (
-              <ProjectCard key={project.id} project={project} index={i + 1} />
+          {/* Projects grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-12 md:gap-16">
+            {projects.map((project, i) => (
+              <ProjectCard key={project.id} project={project} index={i} />
             ))}
           </div>
         </div>
