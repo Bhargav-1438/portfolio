@@ -2,7 +2,6 @@ import Navbar from '../components/portfolio/Navbar';
 import SideNav from '../components/portfolio/SideNav';
 import HeroSection from '../components/portfolio/HeroSection';
 import AboutSection from '../components/portfolio/AboutSection';
-import MetricsSection from '../components/portfolio/MetricsSection';
 import ProjectsSection from '../components/portfolio/ProjectsSection';
 import ProcessSection from '../components/portfolio/ProcessSection';
 import VisionSection from '../components/portfolio/VisionSection';
@@ -15,7 +14,6 @@ export default function Home() {
       <SideNav />
       <main>
         <HeroSection />
-        <MetricsSection />
         <AboutSection />
         <ProjectsSection />
         <ProcessSection />

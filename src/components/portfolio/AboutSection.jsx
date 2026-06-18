@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
+import { useInView } from './useScrollAnimation';
 import FadeIn from './FadeIn';
 
 // Simple CountUp helper for large metrics
-function CountUp({ target, suffix, duration = 1600 }) {
+function CountUp({ target, suffix, isActive, duration = 1600 }) {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
+    if (!isActive) return;
     let startTime = null;
     let frameId = null;
 
@@ -23,7 +25,7 @@ function CountUp({ target, suffix, duration = 1600 }) {
 
     frameId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(frameId);
-  }, [target, duration]);
+  }, [target, duration, isActive]);
 
   return (
     <span>
@@ -40,8 +42,10 @@ const Row2Tags = [
 ];
 
 export default function AboutSection() {
+  const [ref, isInView] = useInView(0.2);
+
   return (
-    <section id="about" className="relative bg-black py-[15vh] md:py-[20vh] overflow-hidden">
+    <section id="about" ref={ref} className="relative bg-black py-[15vh] md:py-[20vh] overflow-hidden">
       
       <div className="max-w-[1400px] mx-auto px-6 md:px-10">
         
@@ -107,12 +111,12 @@ export default function AboutSection() {
 
           {/* Right: Stats (5 cols) */}
           <div className="lg:col-span-5 flex flex-col justify-center">
-            <div className="grid grid-cols-2 gap-x-8 gap-y-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
               
               {/* Stat 1 */}
               <FadeIn delay={0.1} className="space-y-2">
                 <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
-                  <CountUp target={7} suffix="+" />
+                  <CountUp target={7} suffix="+" isActive={isInView} />
                 </span>
                 <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Projects Built</span>
               </FadeIn>
@@ -120,7 +124,7 @@ export default function AboutSection() {
               {/* Stat 2 */}
               <FadeIn delay={0.2} className="space-y-2">
                 <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
-                  <CountUp target={170} suffix="+" />
+                  <CountUp target={170} suffix="+" isActive={isInView} />
                 </span>
                 <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Students Reached</span>
               </FadeIn>
@@ -128,7 +132,7 @@ export default function AboutSection() {
               {/* Stat 3 */}
               <FadeIn delay={0.3} className="space-y-2">
                 <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
-                  <CountUp target={100} suffix="+" />
+                  <CountUp target={100} suffix="+" isActive={isInView} />
                 </span>
                 <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Volunteers Managed</span>
               </FadeIn>
@@ -136,9 +140,9 @@ export default function AboutSection() {
               {/* Stat 4 */}
               <FadeIn delay={0.4} className="space-y-2">
                 <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
-                  <CountUp target={2} suffix="+" />
+                  <CountUp target={5} suffix="" isActive={isInView} />
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Years Building</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Schools Reached</span>
               </FadeIn>
 
             </div>

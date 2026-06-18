@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 const sections = [
   { id: 'hero', label: 'Hero' },
   { id: 'about', label: 'About' },
-  { id: 'metrics', label: 'Impact' },
   { id: 'projects', label: 'Projects' },
   { id: 'initiatives', label: 'Initiatives' },
   { id: 'process', label: 'Process' },
