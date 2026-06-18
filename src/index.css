@@ -109,6 +109,15 @@
   background: #555;
 }
 
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Hairline dividers */
 .hairline {
   height: 0.5px;

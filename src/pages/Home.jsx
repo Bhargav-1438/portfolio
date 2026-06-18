@@ -15,8 +15,8 @@ export default function Home() {
       <SideNav />
       <main>
         <HeroSection />
-        <AboutSection />
         <MetricsSection />
+        <AboutSection />
         <ProjectsSection />
         <ProcessSection />
         <VisionSection />

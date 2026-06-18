@@ -105,6 +105,19 @@ export default function HeroSection() {
               </div>
             </motion.div>
 
+            {/* Currently Building Ticker */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.85 }}
+              className="flex items-center gap-2.5"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-white/60 animate-pulse" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">
+                Currently Building <span className="text-white/30 mx-1">→</span> <span className="text-white/80">EchoSoul V2</span>
+              </span>
+            </motion.div>
+
             {/* CTAs */}
             <motion.div
               initial={{ opacity: 0 }}
