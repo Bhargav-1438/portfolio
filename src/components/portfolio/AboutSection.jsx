@@ -132,7 +132,7 @@ export default function AboutSection() {
               {/* Stat 3 */}
               <FadeIn delay={0.3} className="space-y-2">
                 <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
-                  <CountUp target={50} suffix="+" isActive={isInView} />
+                  <CountUp target={50} suffix="" isActive={isInView} />
                 </span>
                 <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Cities Analyzed</span>
               </FadeIn>
@@ -140,7 +140,7 @@ export default function AboutSection() {
               {/* Stat 4 */}
               <FadeIn delay={0.4} className="space-y-2">
                 <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
-                  <CountUp target={47} suffix="+" isActive={isInView} />
+                  <CountUp target={47} suffix="" isActive={isInView} />
                 </span>
                 <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Focused Code-RAG Tests</span>
               </FadeIn>
