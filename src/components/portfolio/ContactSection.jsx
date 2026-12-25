@@ -134,12 +134,12 @@ export default function ContactSection() {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mt-20">
           <FadeIn>
             <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/20">
-              © 2025 Bhargav Tanniru. All rights reserved.
+              © 2026 Bhargav Tanniru. All rights reserved.
             </p>
           </FadeIn>
           <FadeIn delay={0.1}>
             <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/20">
-              AI Systems & Product Developer — Guntur, India
+              AI Product Developer · Full-Stack Developer — Guntur, India
             </p>
           </FadeIn>
         </div>
