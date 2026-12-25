@@ -25,7 +25,7 @@ export default function VisionSection() {
           <div className="md:col-span-7">
             <FadeIn delay={0.1}>
               <p className="font-body text-sm text-white/60 leading-relaxed max-w-md">
-                I'm an AI enthusiast who can collaborate with AI at every stage of a project — from concept to deployment. This adaptability makes me a future-ready professional, capable of blending human creativity with AI precision to deliver impactful results.
+                I enjoy taking ideas from an early sketch to a working product. I care about the engineering underneath — data pipelines, APIs, retrieval systems and the details that make software reliable — as much as the experience people see.
               </p>
             </FadeIn>
           </div>
