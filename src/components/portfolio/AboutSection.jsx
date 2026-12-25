@@ -118,7 +118,7 @@ export default function AboutSection() {
                 <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
                   <CountUp target={8} suffix="+" isActive={isInView} />
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Projects Shipped</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Projects Built</span>
               </FadeIn>
 
               {/* Stat 2 */}
