@@ -196,6 +196,24 @@ export default function ProjectsSection() {
               </FadeIn>
             ))}
           </div>
+
+          <div className="mt-16 pt-10 border-t border-white/[0.07]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/35 mb-6">Selected certifications & programmes</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-5">
+              {[
+                ['L4G', 'Generative AI — Certificate of Completion'],
+                ['CodeChef', 'Problem Solving, Python, Java, Git/GitHub, Deep Learning & AI (6 certificates)'],
+                ['LinkedIn Learning', 'Introduction to Artificial Intelligence'],
+                ['Deloitte · Forage', 'Technology Job Simulation — Coding & Development'],
+                ['PromptWars × Creative Community VVITU', 'Vibe-coding hackathon — Participation'],
+              ].map(([issuer, award]) => (
+                <div key={issuer} className="border-l border-white/15 pl-4">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/55 mb-1">{issuer}</p>
+                  <p className="font-body text-xs text-white/40 leading-relaxed">{award}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
         <div className="absolute bottom-0 left-0 right-0 hairline" />
       </section>
