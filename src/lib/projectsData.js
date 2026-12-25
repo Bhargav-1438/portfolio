@@ -60,7 +60,7 @@ export const projects = [
       'Local-first core response engine',
       'Optional Gemini API integration for AI-assisted responses',
     ],
-    technologies: ['JavaScript', 'Vercel', 'Gemini API'],
+    technologies: ['React 19', 'Firebase', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Gemini API (optional)', 'Vercel'],
     status: 'Live',
     challenges:
       'The application is designed to keep its core workflows useful without depending on a paid external AI request for every interaction. Optional AI assistance is layered on top of a local response engine.',
@@ -164,7 +164,7 @@ export const projects = [
     overview:
       'EchoSoul is an AI-assisted emotional well-being platform designed as a reflective, judgment-free space where students can process emotions and build a habit of checking in with themselves.',
     problem:
-      'Mental health support is often inaccessible due to cost barriers, social stigma, or scheduling constraints. Individuals need an always-available, secure, and empathetic outlet to document thoughts, reflect on moods, and receive supportive cognitive guides.',
+      'Students can benefit from a low-pressure space to pause, reflect and process difficult feelings without being judged. EchoSoul explores how a digital companion and guided reflection flows can make that experience more approachable.',
     features: [
       'AI-assisted reflective conversations',
       'Guided journaling and emotional check-ins',
@@ -184,9 +184,9 @@ export const projects = [
     ],
     status: 'Prototype',
     challenges:
-      'Balancing an empathetic and supportive conversational tone with clinical safety guardrails, implementing local-first client-side encryption for secure data privacy, and optimizing real-time sentiment extraction for the mood timeline visualization.',
+      'Designing an approachable experience that feels supportive without presenting itself as a replacement for human relationships or professional mental-health care.'
     impact:
-      'Delivered a functional wellness prototype that demonstrates the feasibility of low-barrier, self-guided mental health support, showcasing highly positive sentiment responses in early simulations.',
+      'Built an AI-assisted emotional well-being prototype with reflective conversations, journaling and guided calm activities.'
     github: 'https://github.com/Bhargav-1438/EchoSoul',
     demo: 'https://echo-soul-4c0797d1.base44.app',
     images: [
