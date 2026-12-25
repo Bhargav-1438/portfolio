@@ -1,5 +1,52 @@
 export const projects = [
   {
+    id: 'accessibility-gap-analyzer',
+    name: 'Accessibility Gap Analyzer',
+    shortName: 'AGA',
+    microDescription: 'Open-source geospatial platform for urban service access',
+    category: 'Urban Spatial Analytics Platform',
+    bg: '#0a0a0a',
+    textColor: 'white',
+    accent: '#e0e0e0',
+    overview:
+      'Accessibility Gap Analyzer is an open-source geospatial platform that identifies urban wards with limited access to essential services. It uses real pedestrian walking-network routes rather than straight-line distance to measure access and support better infrastructure planning.',
+    problem:
+      'Urban infrastructure is often planned without accurate pedestrian walkability or service reachability data, resulting in "infrastructure deserts" where residents lack access to critical public services like hospitals and schools.',
+    features: [
+      'Pedestrian accessibility analysis using OSMnx walking networks',
+      'Accessibility gap scoring across urban wards',
+      'DBSCAN-based spatial clustering',
+      'P-median optimization for candidate facility locations',
+      'Intervention simulation for infrastructure planning',
+      'WorldPop population data integration',
+      'GTFS transit-layer integration',
+      'Multi-city coverage across 50 Indian cities',
+    ],
+    technologies: [
+      'Python', 'FastAPI', 'Docker', 'OSMnx', 'NetworkX', 'GeoPandas', 'Scikit-Learn', 'Railway',
+    ],
+    status: 'Live',
+    challenges:
+      'A production memory issue occurred when walking-network graphs were generated at runtime. I addressed it by pre-generating and committing the graph assets, avoiding the expensive runtime build and stabilizing deployment.',
+    impact:
+      'Built the platform solo across four development phases, deployed it on Railway, and expanded analysis coverage to 50 cities. The system combines walking-network routing, spatial clustering, facility-location optimization and population data to surface underserved areas and evaluate possible interventions.',
+    github: 'https://github.com/Bhargav-1438/accessibility-gap-analyzer',
+    demo: null,
+    images: [
+      '/images/projects/aga/landing_dashboard.png',
+      '/images/projects/aga/analysis_overview.png',
+      '/images/projects/aga/desert_visualization.png',
+      '/images/projects/aga/ward_intelligence.png',
+    ],
+    metrics: [
+      { label: 'Cities Covered', value: '50' },
+      { label: 'Build Phases', value: '4' },
+      { label: 'Deployment', value: 'Railway' },
+      { label: 'Built By', value: 'Solo' },
+    ],
+    logo: '/images/project-logos/accessibility-gap-analyzer.png',
+  },
+  {
     id: 'code-rag',
     name: 'Code-RAG',
     shortName: 'RAG',
@@ -66,7 +113,7 @@ export const projects = [
       'The application is designed to keep its core workflows useful without depending on a paid external AI request for every interaction. Optional AI assistance is layered on top of a local response engine.',
     impact:
       'Built a hybrid response architecture that keeps core features available locally while allowing optional Gemini-powered assistance when configured.',
-    github: 'https://github.com/Bhargav-1438/saathi',
+    github: null,
     demo: null,
     images: [],
     metrics: [],
@@ -104,53 +151,6 @@ export const projects = [
     images: [],
     metrics: [],
     logo: null,
-  },
-  {
-    id: 'accessibility-gap-analyzer',
-    name: 'Accessibility Gap Analyzer',
-    shortName: 'AGA',
-    microDescription: 'Open-source geospatial platform for urban service access',
-    category: 'Urban Spatial Analytics Platform',
-    bg: '#0a0a0a',
-    textColor: 'white',
-    accent: '#e0e0e0',
-    overview:
-      'Accessibility Gap Analyzer is an open-source geospatial platform that identifies urban wards with limited access to essential services. It uses real pedestrian walking-network routes rather than straight-line distance to measure access and support better infrastructure planning.',
-    problem:
-      'Urban infrastructure is often planned without accurate pedestrian walkability or service reachability data, resulting in "infrastructure deserts" where residents lack access to critical public services like hospitals and schools.',
-    features: [
-      'Pedestrian accessibility analysis using OSMnx walking networks',
-      'Accessibility gap scoring across urban wards',
-      'DBSCAN-based spatial clustering',
-      'P-median optimization for candidate facility locations',
-      'Intervention simulation for infrastructure planning',
-      'WorldPop population data integration',
-      'GTFS transit-layer integration',
-      'Multi-city coverage across 50 Indian cities',
-    ],
-    technologies: [
-      'Python', 'FastAPI', 'Docker', 'OSMnx', 'NetworkX', 'GeoPandas', 'Scikit-Learn', 'Railway',
-    ],
-    status: 'Live',
-    challenges:
-      'A production memory issue occurred when walking-network graphs were generated at runtime. I addressed it by pre-generating and committing the graph assets, avoiding the expensive runtime build and stabilizing deployment.',
-    impact:
-      'Built the platform solo across four development phases, deployed it on Railway, and expanded analysis coverage to 50 cities. The system combines walking-network routing, spatial clustering, facility-location optimization and population data to surface underserved areas and evaluate possible interventions.',
-    github: 'https://github.com/Bhargav-1438/accessibility-gap-analyzer',
-    demo: null,
-    images: [
-      '/images/projects/aga/landing_dashboard.png',
-      '/images/projects/aga/analysis_overview.png',
-      '/images/projects/aga/desert_visualization.png',
-      '/images/projects/aga/ward_intelligence.png',
-    ],
-    metrics: [
-      { label: 'Cities Covered', value: '50' },
-      { label: 'Build Phases', value: '4' },
-      { label: 'Deployment', value: 'Railway' },
-      { label: 'Built By', value: 'Solo' },
-    ],
-    logo: '/images/project-logos/accessibility-gap-analyzer.png',
   },
   {
     id: 'echosoul',
