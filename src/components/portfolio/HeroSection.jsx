@@ -53,7 +53,7 @@ export default function HeroSection() {
             >
               <span className="w-8 h-px bg-white/30" />
               <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/40">
-                Portfolio — 2025
+                Portfolio — 2026
               </span>
             </motion.div>
 
@@ -95,10 +95,10 @@ export default function HeroSection() {
                 }}
               >
                 <p className="font-body text-sm font-medium text-white/85 tracking-wide">
-                  AI Systems & Product Developer
+                  AI Product Developer · Full-Stack Developer
                 </p>
                 <p className="font-mono text-[11px] text-white/40 mt-1 tracking-[0.12em] uppercase">
-                  Building at the edge of AI & product
+                  From applied AI to deployed products
                 </p>
                 {/* Inner glow line */}
                 <div className="absolute bottom-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
@@ -114,7 +114,7 @@ export default function HeroSection() {
             >
               <span className="w-1.5 h-1.5 rounded-full bg-white/60 animate-pulse" />
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">
-                Currently Building <span className="text-white/30 mx-1">→</span> <span className="text-white/80">EchoSoul V2</span>
+                Currently Building <span className="text-white/30 mx-1">→</span> <span className="text-white/80">Code-RAG · Document AI</span>
               </span>
             </motion.div>
 
