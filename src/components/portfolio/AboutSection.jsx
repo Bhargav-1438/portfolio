@@ -35,10 +35,10 @@ function CountUp({ target, suffix, isActive, duration = 1600 }) {
 }
 
 const Row1Tags = [
-  'Prompt Engineering', 'LLMs', 'RAG', 'AI Agents', 'Automation', 'AI Product Design', 'Human-AI Interaction'
+  'RAG', 'Embeddings', 'Vector Search', 'Reranking', 'LLM Applications', 'AI Agents', 'AI Workflow Design'
 ];
 const Row2Tags = [
-  'React', 'Python', 'Node.js', 'Supabase', 'OpenAI', 'Tailwind', 'Framer Motion', 'Twilio', 'Vercel'
+  'Python', 'Java', 'JavaScript', 'FastAPI', 'React', 'Docker', 'ChromaDB', 'Tree-sitter', 'OSMnx', 'Railway'
 ];
 
 export default function AboutSection() {
@@ -75,13 +75,13 @@ export default function AboutSection() {
             <FadeIn delay={0.2}>
               <div className="space-y-6 font-body text-base text-white/70 leading-relaxed max-w-[580px]">
                 <p>
-                  B.Tech CSE student at VVIT, entering 3rd year.
+                  B.Tech Computer Science student at VVIT, building across applied AI, backend systems and full-stack product development.
                 </p>
                 <p>
-                  I don't wait until I'm ready. I start, figure things out while moving, and ship before perfect.
+                  I build end-to-end: understand the problem, design the system, work through the engineering details and ship something people can use.
                 </p>
                 <p>
-                  AI isn't a topic to me. It's the tool I reach for first.
+                  My work spans geospatial data systems, retrieval-augmented generation and student-focused products.
                 </p>
               </div>
             </FadeIn>
@@ -92,7 +92,7 @@ export default function AboutSection() {
                 {[
                   'Builder',
                   'AI Product Developer',
-                  'Community Creator',
+                  'Community Builder',
                   'Educator',
                   'Rapid Prototyper',
                   'Problem Solver'
@@ -116,7 +116,7 @@ export default function AboutSection() {
               {/* Stat 1 */}
               <FadeIn delay={0.1} className="space-y-2">
                 <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
-                  <CountUp target={7} suffix="+" isActive={isInView} />
+                  <CountUp target={8} suffix="+" isActive={isInView} />
                 </span>
                 <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Projects Shipped</span>
               </FadeIn>
@@ -124,25 +124,25 @@ export default function AboutSection() {
               {/* Stat 2 */}
               <FadeIn delay={0.2} className="space-y-2">
                 <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
-                  <CountUp target={200} suffix="+" isActive={isInView} />
+                  <CountUp target={100} suffix="+" isActive={isInView} />
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Students Reached</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Students Trained</span>
               </FadeIn>
 
               {/* Stat 3 */}
               <FadeIn delay={0.3} className="space-y-2">
                 <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
-                  <CountUp target={2} suffix="+" isActive={isInView} />
+                  <CountUp target={50} suffix="+" isActive={isInView} />
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Communities Built</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Cities Analyzed</span>
               </FadeIn>
 
               {/* Stat 4 */}
               <FadeIn delay={0.4} className="space-y-2">
                 <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
-                  <CountUp target={2} suffix="+" isActive={isInView} />
+                  <CountUp target={47} suffix="+" isActive={isInView} />
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Years Building</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Focused Code-RAG Tests</span>
               </FadeIn>
 
             </div>
