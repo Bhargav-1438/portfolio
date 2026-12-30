@@ -6,8 +6,18 @@
 
 @layer base {
   :root {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 100%;
+    --bg-canvas: #050506;
+    --bg-surface-1: #0B0B0D;
+    --bg-surface-2: #121216;
+    --bg-surface-3: #1A1A20;
+    --text-primary: #F4F4F5;
+    --text-secondary: #A1A1AA;
+    --text-muted: #71717A;
+    --accent-silver: #E4E4E7;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-active: rgba(255, 255, 255, 0.24);
+    --background: 240 9% 2%;
+    --foreground: 240 5% 96%;
     --card: 0 0% 0%;
     --card-foreground: 0 0% 100%;
     --popover: 0 0% 0%;

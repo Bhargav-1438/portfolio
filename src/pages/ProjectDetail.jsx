@@ -1,14 +1,13 @@
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Github, ExternalLink, Globe } from 'lucide-react';
+import { ArrowLeft, Github, ExternalLink } from 'lucide-react';
 import { projects } from '../lib/projectsData';
 import FadeIn from '../components/portfolio/FadeIn';
 
 function Tag({ children }) {
   return (
     <span
-      className="inline-block font-mono text-[10px] uppercase tracking-[0.14em] text-white/60 px-3 py-1.5 rounded-sm"
-      style={{ border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.03)' }}
+      className="inline-block font-mono text-[10px] uppercase tracking-[0.14em] text-ink-secondary px-3 py-1.5 rounded-sm border border-white/10 bg-surface-1"
     >
       {children}
     </span>
@@ -19,20 +18,19 @@ function SectionLabel({ children }) {
   return (
     <div className="flex items-center gap-3 mb-6">
       <span className="w-5 h-px bg-white/25" />
-      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/35">{children}</span>
+      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-muted">{children}</span>
     </div>
   );
 }
 
-function PlaceholderBox({ label, IconComponent }) {
+function EmptyGalleryNotice({ status }) {
   return (
-    <div
-      className="flex flex-col items-center justify-center gap-3 py-14 rounded-sm cursor-pointer group"
-      style={{ border: '1px dashed rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.015)' }}
-    >
-      {IconComponent && <IconComponent className="w-5 h-5 text-white/20 group-hover:text-white/40 transition-colors duration-300" strokeWidth={1.5} />}
-      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/25 group-hover:text-white/40 transition-colors duration-300">
-        {label}
+    <div className="flex flex-col items-center justify-center gap-2 py-12 px-6 rounded-sm border border-dashed border-white/10 bg-surface-1/50 text-center">
+      <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-secondary">
+        {status === 'In progress' ? 'In Progress — Screenshots Pending' : 'No Published Screenshots Yet'}
+      </span>
+      <span className="font-body text-xs text-ink-muted max-w-md">
+        Visual previews will be added once verified builds or captures are ready.
       </span>
     </div>
   );
@@ -40,17 +38,16 @@ function PlaceholderBox({ label, IconComponent }) {
 
 export default function ProjectDetail() {
   const { id } = useParams();
-  const navigate = useNavigate();
   const project = projects.find((p) => p.id === id);
 
   if (!project) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center">
         <div className="text-center">
-          <p className="font-mono text-sm text-white/40 mb-6">Project not found.</p>
-          <button onClick={() => navigate('/')} className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/50 hover:text-white transition-colors duration-300">
-            ← Back to portfolio
-          </button>
+          <p className="font-mono text-sm text-ink-secondary mb-6">Project not found.</p>
+          <Link to="/#projects" className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver hover:text-white transition-colors duration-200">
+            ← Back to Projects
+          </Link>
         </div>
       </div>
     );
@@ -59,63 +56,73 @@ export default function ProjectDetail() {
   return (
     <div className="min-h-screen bg-black">
       {/* Top nav bar */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-[20px] border-b border-white/5">
+      <nav aria-label="Project navigation" className="fixed top-0 left-0 right-0 z-50 bg-black/75 backdrop-blur-[20px] border-b border-white/[0.08]">
         <div className="max-w-[1200px] mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
-          <button
-            onClick={() => navigate('/')}
+          <Link
+            to="/#projects"
             className="flex items-center gap-2 group"
           >
-            <ArrowLeft className="w-4 h-4 text-white/40 group-hover:text-white transition-colors duration-300 group-hover:-translate-x-1 transition-transform" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40 group-hover:text-white transition-colors duration-300">
-              Portfolio
+            <ArrowLeft className="w-4 h-4 text-ink-secondary group-hover:text-white group-hover:-translate-x-1 transition-[color,transform] duration-200" aria-hidden="true" />
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-secondary group-hover:text-white transition-colors duration-200">
+              Projects
             </span>
-          </button>
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/25">
+          </Link>
+          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted truncate max-w-[55%]">
             {project.category}
           </span>
         </div>
       </nav>
 
-      <div className="max-w-[1200px] mx-auto px-6 md:px-10 pt-36 pb-32">
+      <main className="max-w-[1200px] mx-auto px-6 md:px-10 pt-32 md:pt-36 pb-24 md:pb-32">
 
         {/* Breadcrumb back link */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="mb-12"
+          transition={{ duration: 0.5, delay: 0.05 }}
+          className="mb-10"
         >
-          <button
-            onClick={() => navigate('/#projects')}
-            className="flex items-center gap-2 group"
+          <Link
+            to="/#projects"
+            className="inline-flex items-center gap-2 group"
           >
-            <ArrowLeft className="w-3.5 h-3.5 text-white/25 group-hover:text-white/70 group-hover:-translate-x-1 transition-all duration-300" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/25 group-hover:text-white/70 transition-colors duration-300">
+            <ArrowLeft className="w-3.5 h-3.5 text-ink-muted group-hover:text-white group-hover:-translate-x-1 transition-[color,transform] duration-200" aria-hidden="true" />
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-muted group-hover:text-white transition-colors duration-200">
               Back to Featured Work
             </span>
-          </button>
+          </Link>
         </motion.div>
 
         {/* Hero header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-24 md:mb-32"
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-20 md:mb-28"
         >
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/30 mb-6">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-ink-muted mb-5">
             {project.category}
           </p>
           <h1
-            className="font-heading italic font-light text-white leading-[0.9] mb-8"
-            style={{ fontSize: 'clamp(3rem, 8vw, 8rem)' }}
+            className="font-heading italic font-light text-white leading-[0.92] mb-6"
+            style={{ fontSize: 'clamp(2.75rem, 7.5vw, 7rem)' }}
           >
             {project.name}
           </h1>
-          <div className="flex items-center gap-4 flex-wrap">
+          {project.microDescription && (
+            <p className="font-body text-base md:text-lg text-ink-secondary max-w-2xl mb-8 leading-relaxed">
+              {project.microDescription}
+            </p>
+          )}
+          <div className="flex items-center gap-3 flex-wrap">
             <Tag>{project.status}</Tag>
-            {project.technologies.slice(0, 3).map((t) => <Tag key={t}>{t}</Tag>)}
+            {project.technologies.slice(0, 4).map((t) => <Tag key={t}>{t}</Tag>)}
           </div>
+          {project.status === 'In progress' && (
+            <p className="mt-6 font-mono text-[11px] text-ink-muted border-l border-white/20 pl-4 max-w-2xl">
+              Active build: details below reflect verified scope and planned architecture to date.
+            </p>
+          )}
         </motion.div>
 
         <div className="hairline mb-24" />
@@ -145,14 +152,15 @@ export default function ProjectDetail() {
                   <img
                     src={src}
                     alt={`${project.name} Screenshot ${idx + 1}`}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
                   />
                 </div>
               ))}
             </div>
           ) : (
             <div className="mb-24 md:mb-32">
-              <PlaceholderBox label="Screenshots Gallery Coming Soon" IconComponent={null} />
+              <EmptyGalleryNotice status={project.status} />
             </div>
           )}
         </FadeIn>
@@ -196,7 +204,7 @@ export default function ProjectDetail() {
         {/* Challenges + Impact */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 mb-24 md:mb-32">
           <FadeIn>
-            <SectionLabel>Challenges Faced</SectionLabel>
+            <SectionLabel>Approach & Challenges</SectionLabel>
             <p className="font-body text-base text-white/70 leading-relaxed">{project.challenges}</p>
           </FadeIn>
           <FadeIn delay={0.1}>
@@ -238,20 +246,20 @@ export default function ProjectDetail() {
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-3 py-10 rounded-sm group transition-all duration-300 hover:bg-white/5 border border-white/10 bg-white/[0.02]"
+                className="flex items-center justify-center gap-3 py-10 rounded-sm group transition-colors duration-200 hover:bg-white/5 border border-white/10 bg-surface-1"
               >
-                <Github className="w-4 h-4 text-white/50 group-hover:text-white transition-colors duration-300" strokeWidth={1.5} />
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/60 group-hover:text-white transition-colors duration-300">
+                <Github className="w-4 h-4 text-ink-secondary group-hover:text-white transition-colors duration-200" strokeWidth={1.5} aria-hidden="true" />
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-secondary group-hover:text-white transition-colors duration-200">
                   View Source on GitHub
                 </span>
               </a>
             ) : (
               <div
-                className="flex items-center justify-center gap-3 py-10 rounded-sm border border-white/5 bg-white/[0.01] opacity-50 cursor-not-allowed"
+                className="flex items-center justify-center gap-3 py-10 rounded-sm border border-white/[0.06] bg-surface-1/40"
               >
-                <Github className="w-4 h-4 text-white/20" strokeWidth={1.5} />
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/20">
-                  GitHub Code — Coming Soon
+                <Github className="w-4 h-4 text-ink-muted" strokeWidth={1.5} aria-hidden="true" />
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
+                  Repository Private / Not Public
                 </span>
               </div>
             )}
@@ -261,20 +269,20 @@ export default function ProjectDetail() {
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-3 py-10 rounded-sm group transition-all duration-300 hover:bg-white/5 border border-white/10 bg-white/[0.02]"
+                className="flex items-center justify-center gap-3 py-10 rounded-sm group transition-colors duration-200 hover:bg-white/5 border border-white/10 bg-surface-1"
               >
-                <ExternalLink className="w-4 h-4 text-white/50 group-hover:text-white transition-colors duration-300" strokeWidth={1.5} />
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/60 group-hover:text-white transition-colors duration-300">
+                <ExternalLink className="w-4 h-4 text-ink-secondary group-hover:text-white transition-colors duration-200" strokeWidth={1.5} aria-hidden="true" />
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-secondary group-hover:text-white transition-colors duration-200">
                   Visit Live Project
                 </span>
               </a>
             ) : (
               <div
-                className="flex items-center justify-center gap-3 py-10 rounded-sm border border-white/5 bg-white/[0.01] opacity-50 cursor-not-allowed"
+                className="flex items-center justify-center gap-3 py-10 rounded-sm border border-white/[0.06] bg-surface-1/40"
               >
-                <ExternalLink className="w-4 h-4 text-white/20" strokeWidth={1.5} />
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/20">
-                  Live Demo — Coming Soon
+                <ExternalLink className="w-4 h-4 text-ink-muted" strokeWidth={1.5} aria-hidden="true" />
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
+                  Live Demo Unavailable
                 </span>
               </div>
             )}
@@ -283,24 +291,22 @@ export default function ProjectDetail() {
 
         {/* Back link — bottom */}
         <FadeIn delay={0.1}>
-          <div className="mt-24 flex flex-col sm:flex-row items-center justify-between gap-6 pt-12"
-            style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}
-          >
-            <button
-              onClick={() => navigate('/')}
+          <div className="mt-24 flex flex-col sm:flex-row items-center justify-between gap-6 pt-12 border-t border-white/[0.08]">
+            <Link
+              to="/#projects"
               className="flex items-center gap-3 group"
             >
-              <ArrowLeft className="w-4 h-4 text-white/30 group-hover:text-white group-hover:-translate-x-1 transition-all duration-300" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/30 group-hover:text-white transition-colors duration-300">
-                ← Back to Portfolio
+              <ArrowLeft className="w-4 h-4 text-ink-secondary group-hover:text-white group-hover:-translate-x-1 transition-[color,transform] duration-200" aria-hidden="true" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-secondary group-hover:text-white transition-colors duration-200">
+                Back to Projects
               </span>
-            </button>
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/15">
+            </Link>
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
               {project.name} — {project.category}
             </span>
           </div>
         </FadeIn>
-      </div>
+      </main>
     </div>
   );
 }

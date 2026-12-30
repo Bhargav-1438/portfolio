@@ -2,12 +2,18 @@ import { useState, useEffect } from 'react';
 import { useInView } from './useScrollAnimation';
 import FadeIn from './FadeIn';
 
+const HERO_PORTRAIT = '/images/hero_portrait.jpeg';
+
 // Simple CountUp helper for large metrics
 function CountUp({ target, suffix, isActive, duration = 1600 }) {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
     if (!isActive) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setCount(target);
+      return;
+    }
     let startTime = null;
     let frameId = null;
 
@@ -35,10 +41,10 @@ function CountUp({ target, suffix, isActive, duration = 1600 }) {
 }
 
 const Row1Tags = [
-  'Prompt Engineering', 'LLMs', 'RAG', 'AI Agents', 'Automation', 'AI Product Design', 'Human-AI Interaction'
+  'RAG', 'Embeddings', 'Vector Search', 'Reranking', 'LLM Applications', 'AI Agents', 'AI Workflow Design'
 ];
 const Row2Tags = [
-  'React', 'Python', 'Node.js', 'Supabase', 'OpenAI', 'Tailwind', 'Framer Motion', 'Twilio', 'Vercel'
+  'Python', 'Java', 'JavaScript', 'FastAPI', 'React', 'Docker', 'ChromaDB', 'Tree-sitter', 'OSMnx', 'Railway'
 ];
 
 export default function AboutSection() {
@@ -47,7 +53,7 @@ export default function AboutSection() {
   return (
     <section id="about" ref={ref} className="relative bg-black py-[15vh] md:py-[20vh] overflow-hidden">
       
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:pl-32">
         
         {/* Block 1: Identity, Headline & Stats */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 mb-24 md:mb-36">
@@ -75,13 +81,13 @@ export default function AboutSection() {
             <FadeIn delay={0.2}>
               <div className="space-y-6 font-body text-base text-white/70 leading-relaxed max-w-[580px]">
                 <p>
-                  B.Tech CSE student at VVIT, entering 3rd year.
+                  B.Tech Computer Science student at VVIT, building across applied AI, backend systems and full-stack product development.
                 </p>
                 <p>
-                  I don't wait until I'm ready. I start, figure things out while moving, and ship before perfect.
+                  I build end-to-end: understand the problem, design the system, work through the engineering details and ship something people can use.
                 </p>
                 <p>
-                  AI isn't a topic to me. It's the tool I reach for first.
+                  My work spans geospatial data systems, retrieval-augmented generation and student-focused products.
                 </p>
               </div>
             </FadeIn>
@@ -92,7 +98,7 @@ export default function AboutSection() {
                 {[
                   'Builder',
                   'AI Product Developer',
-                  'Community Creator',
+                  'Community Builder',
                   'Educator',
                   'Rapid Prototyper',
                   'Problem Solver'
@@ -109,40 +115,57 @@ export default function AboutSection() {
             </FadeIn>
           </div>
 
-          {/* Right: Stats (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col justify-center">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
+          {/* Right: Editorial Portrait & Stats (5 cols) */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-12">
+            <FadeIn delay={0.15}>
+              <figure className="w-full max-w-[300px] border border-white/10 bg-surface-1 p-2.5">
+                <div className="aspect-[4/5] w-full overflow-hidden bg-surface-2">
+                  <img
+                    src={HERO_PORTRAIT}
+                    alt="Bhargav Tanniru portrait"
+                    className="w-full h-full object-cover grayscale-[18%] contrast-105 hover:grayscale-0 hover:scale-[1.03] transition-[filter,transform] duration-500"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption className="flex items-center justify-between pt-2.5 px-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+                  <span>Bhargav Tanniru</span>
+                  <span>VVIT · Guntur</span>
+                </figcaption>
+              </figure>
+            </FadeIn>
+
+            <div className="grid grid-cols-2 gap-x-8 gap-y-10">
               
               {/* Stat 1 */}
               <FadeIn delay={0.1} className="space-y-2">
                 <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
-                  <CountUp target={7} suffix="+" isActive={isInView} />
+                  <CountUp target={8} suffix="+" isActive={isInView} />
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Projects Shipped</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Projects Built</span>
               </FadeIn>
 
               {/* Stat 2 */}
               <FadeIn delay={0.2} className="space-y-2">
                 <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
-                  <CountUp target={200} suffix="+" isActive={isInView} />
+                  <CountUp target={100} suffix="+" isActive={isInView} />
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Students Reached</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Students Trained</span>
               </FadeIn>
 
               {/* Stat 3 */}
               <FadeIn delay={0.3} className="space-y-2">
                 <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
-                  <CountUp target={2} suffix="+" isActive={isInView} />
+                  <CountUp target={50} suffix="" isActive={isInView} />
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Communities Built</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Cities Analyzed</span>
               </FadeIn>
 
               {/* Stat 4 */}
               <FadeIn delay={0.4} className="space-y-2">
                 <span className="font-heading italic font-light text-white leading-none block" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
-                  <CountUp target={2} suffix="+" isActive={isInView} />
+                  <CountUp target={3} suffix="" isActive={isInView} />
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Years Building</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40 block">Leadership Roles</span>
               </FadeIn>
 
             </div>

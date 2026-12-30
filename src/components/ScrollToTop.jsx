@@ -20,8 +20,9 @@ export default function ScrollToTop() {
 
     if (hash) {
       const id = getHashId(hash);
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const timer = window.setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+        document.getElementById(id)?.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
       }, 50);
       return () => window.clearTimeout(timer);
     }

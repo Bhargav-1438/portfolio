@@ -1,13 +1,39 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Download } from 'lucide-react';
 import { useToast } from "@/components/ui/use-toast";
+import HeroVisualFallback from './HeroVisualFallback';
 
-const HERO_PORTRAIT = '/images/hero_portrait.jpeg';
+const ThreeHeroCanvas = lazy(() => import('./ThreeHeroCanvas'));
 
 export default function HeroSection() {
   const { toast } = useToast();
   const [cvAvailable, setCvAvailable] = useState(true);
+  const [webglFailed, setWebglFailed] = useState(false);
+  const [useStaticFallback, setUseStaticFallback] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobile = window.innerWidth < 768;
+    const lowCores = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 2;
+    const lowMem = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 2;
+    return reduced || isMobile || lowCores || lowMem;
+  });
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const evaluate = () => {
+      const isMobile = window.innerWidth < 768;
+      const lowCores = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 2;
+      const lowMem = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 2;
+      setUseStaticFallback(mq.matches || isMobile || lowCores || lowMem);
+    };
+    mq.addEventListener('change', evaluate);
+    window.addEventListener('resize', evaluate, { passive: true });
+    return () => {
+      mq.removeEventListener('change', evaluate);
+      window.removeEventListener('resize', evaluate);
+    };
+  }, []);
 
   useEffect(() => {
     fetch('/Bhargav_Tanniru_CV.pdf', { method: 'HEAD' })
@@ -23,7 +49,8 @@ export default function HeroSection() {
 
   const handleScrollToProjects = () => {
     const el = document.querySelector('#projects');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (el) el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
   };
 
   const handleDownloadCV = (e) => {
@@ -39,11 +66,11 @@ export default function HeroSection() {
 
   return (
     <section id="hero" className="relative min-h-screen bg-black flex items-center overflow-hidden">
-      <div className="w-full max-w-[1400px] mx-auto px-6 md:px-10 py-32 md:py-0">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
+      <div className="w-full max-w-[1400px] mx-auto px-6 md:px-10 lg:pl-32 pt-24 pb-10 md:py-0">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-16 items-center">
 
           {/* Left: Identity Typography */}
-          <div className="space-y-10 md:space-y-14">
+          <div className="space-y-5 md:space-y-14">
             {/* Pre-label */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -53,7 +80,7 @@ export default function HeroSection() {
             >
               <span className="w-8 h-px bg-white/30" />
               <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/40">
-                Portfolio — 2025
+                Portfolio — 2026
               </span>
             </motion.div>
 
@@ -95,10 +122,10 @@ export default function HeroSection() {
                 }}
               >
                 <p className="font-body text-sm font-medium text-white/85 tracking-wide">
-                  AI Systems & Product Developer
+                  AI Product Developer · Full-Stack Developer
                 </p>
                 <p className="font-mono text-[11px] text-white/40 mt-1 tracking-[0.12em] uppercase">
-                  Building at the edge of AI & product
+                  From applied AI to deployed products
                 </p>
                 {/* Inner glow line */}
                 <div className="absolute bottom-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
@@ -114,7 +141,7 @@ export default function HeroSection() {
             >
               <span className="w-1.5 h-1.5 rounded-full bg-white/60 animate-pulse" />
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">
-                Currently Building <span className="text-white/30 mx-1">→</span> <span className="text-white/80">EchoSoul V2</span>
+                Currently Building <span className="text-white/30 mx-1">→</span> <span className="text-white/80">Code-RAG · Document AI</span>
               </span>
             </motion.div>
 
@@ -173,19 +200,21 @@ export default function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Right: Portrait */}
-          <div className="relative flex flex-col items-center md:items-end gap-10">
+          {/* Right: Latent Monolith 3D Sculpture (with static/reduced-motion/mobile fallback) */}
+          <div className="relative flex flex-col items-center md:items-end justify-center">
             <motion.div
-              initial={{ opacity: 0, scale: 0.92 }}
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="w-[280px] h-[340px] md:w-[340px] md:h-[420px] rounded-[50%] overflow-hidden"
+              transition={{ duration: 1.0, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full max-w-[480px]"
             >
-              <img
-                src={HERO_PORTRAIT}
-                alt="Bhargav Tanniru portrait"
-                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-              />
+              {useStaticFallback || webglFailed ? (
+                <HeroVisualFallback />
+              ) : (
+                <Suspense fallback={<HeroVisualFallback />}>
+                  <ThreeHeroCanvas onFallback={() => setWebglFailed(true)} />
+                </Suspense>
+              )}
             </motion.div>
           </div>
         </div>

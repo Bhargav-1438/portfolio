@@ -8,6 +8,7 @@ function MagneticButton({ children, href, className = '' }) {
   const [pos, setPos] = useState({ x: 0, y: 0 });
 
   const handleMouse = (e) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const rect = ref.current.getBoundingClientRect();
     const x = (e.clientX - rect.left - rect.width / 2) * 0.18;
     const y = (e.clientY - rect.top - rect.height / 2) * 0.18;
@@ -54,7 +55,7 @@ const contactLinks = [
   {
     icon: Github,
     label: 'GitHub',
-    value: 'github.com/bhargavtanniru',
+    value: 'github.com/Bhargav-1438',
     href: 'https://github.com/Bhargav-1438',
     description: 'See my code',
   },
@@ -63,7 +64,7 @@ const contactLinks = [
 export default function ContactSection() {
   return (
     <section id="contact" className="relative bg-black py-[15vh] md:py-[20vh]">
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:pl-32">
 
         {/* Heading */}
         <FadeIn>
@@ -131,18 +132,18 @@ export default function ContactSection() {
         </div>
 
         {/* Footer */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mt-20">
+        <footer className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mt-20">
           <FadeIn>
-            <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/20">
-              © 2025 Bhargav Tanniru. All rights reserved.
+            <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-ink-muted">
+              © 2026 Bhargav Tanniru. All rights reserved.
             </p>
           </FadeIn>
           <FadeIn delay={0.1}>
-            <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/20">
-              AI Systems & Product Developer — Guntur, India
+            <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-ink-muted">
+              AI Product Developer · Full-Stack Developer — Guntur, India
             </p>
           </FadeIn>
-        </div>
+        </footer>
       </div>
     </section>
   );

@@ -6,6 +6,7 @@ const sections = [
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
   { id: 'initiatives', label: 'Initiatives' },
+  { id: 'experience', label: 'Experience' },
   { id: 'process', label: 'Process' },
   { id: 'vision', label: 'Vision' },
   { id: 'contact', label: 'Contact' },
@@ -36,11 +37,12 @@ export default function SideNav() {
 
   const scrollTo = (id) => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (el) el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
   };
 
   return (
-    <div className="fixed left-5 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center gap-0">
+    <nav aria-label="Section navigation" className="fixed left-5 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-start gap-0">
       {sections.map((section, i) => {
         const isActive = activeSection === section.id;
         return (
@@ -68,7 +70,7 @@ export default function SideNav() {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -4 }}
                   transition={{ duration: 0.3 }}
-                  className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/50 whitespace-nowrap"
+                  className="font-mono text-[9px] uppercase tracking-[0.18em] text-ink-secondary whitespace-nowrap"
                 >
                   {String(i + 1).padStart(2, '0')} {section.label}
                 </motion.span>
@@ -77,13 +79,13 @@ export default function SideNav() {
 
             {/* Always-visible tooltip on hover (non-active) */}
             {!isActive && (
-              <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/0 group-hover:text-white/35 transition-colors duration-300 whitespace-nowrap">
+              <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/0 group-hover:text-ink-muted transition-colors duration-300 whitespace-nowrap">
                 {String(i + 1).padStart(2, '0')} {section.label}
               </span>
             )}
           </button>
         );
       })}
-    </div>
+    </nav>
   );
 }
