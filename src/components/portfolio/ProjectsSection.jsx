@@ -1,32 +1,62 @@
 import FadeIn from './FadeIn';
+import FlagshipProjectCard from './FlagshipProjectCard';
 import ProjectCard from './ProjectCard';
 import { projects, initiative } from '../../lib/projectsData';
 import { Globe } from 'lucide-react';
 
+const FLAGSHIP_IDS = new Set([
+  'accessibility-gap-analyzer',
+  'code-rag',
+  'saathi',
+  'intelligent-document-summarisation',
+]);
+
 export default function ProjectsSection() {
+  const flagshipProjects = projects.filter((p) => FLAGSHIP_IDS.has(p.id));
+  const archiveProjects = projects.filter((p) => !FLAGSHIP_IDS.has(p.id));
+
   return (
     <>
       {/* ── Featured Work ── */}
-      <section id="projects" className="relative bg-black py-[15vh] md:py-[20vh]">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+      <section id="projects" className="relative bg-black py-20 md:py-32">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:pl-32">
           <FadeIn>
             <div className="flex items-center gap-3 mb-4">
               <span className="w-6 h-px bg-white/30" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/40">Featured Work</span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-ink-muted">Featured Work</span>
             </div>
             <h2
-              className="font-heading italic font-light text-white mb-16 md:mb-20"
+              className="font-heading italic font-light text-white mb-10 md:mb-16"
               style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)' }}
             >
               Projects <span className="text-white/25">/</span>
             </h2>
           </FadeIn>
 
-          {/* Projects grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-12 md:gap-16">
-            {projects.map((project, i) => (
-              <ProjectCard key={project.id} project={project} index={i} />
+          {/* Tier 1: Flagship Case Studies */}
+          <div className="space-y-8 md:space-y-10">
+            {flagshipProjects.map((project, i) => (
+              <FlagshipProjectCard key={project.id} project={project} index={i} />
             ))}
+          </div>
+
+          {/* Tier 2: Quieter Archive */}
+          <div className="mt-20 md:mt-24 pt-12 border-t border-white/[0.08]">
+            <FadeIn>
+              <div className="flex items-center justify-between gap-4 mb-8">
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted">
+                  Earlier & Community Builds
+                </p>
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted tabular-nums">
+                  {archiveProjects.length} Archived Projects
+                </span>
+              </div>
+            </FadeIn>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {archiveProjects.map((project, i) => (
+                <ProjectCard key={project.id} project={project} index={i} />
+              ))}
+            </div>
           </div>
         </div>
 
@@ -35,7 +65,7 @@ export default function ProjectsSection() {
 
       {/* ── Initiatives & Communities ── */}
       <section id="initiatives" className="relative bg-black py-[12vh] md:py-[16vh]">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:pl-32">
           <FadeIn>
             <div className="flex items-center gap-3 mb-4">
               <span className="w-6 h-px bg-white/30" />
@@ -151,7 +181,7 @@ export default function ProjectsSection() {
 
       {/* Leadership & experience */}
       <section id="experience" className="relative bg-black py-[12vh] md:py-[16vh]">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:pl-32">
           <FadeIn>
             <div className="flex items-center gap-3 mb-4">
               <span className="w-6 h-px bg-white/30" />

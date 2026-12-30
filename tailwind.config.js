@@ -43,6 +43,18 @@ module.exports = {
   			border: 'hsl(var(--border))',
   			input: 'hsl(var(--input))',
   			ring: 'hsl(var(--ring))',
+  			surface: {
+  				canvas: 'var(--bg-canvas)',
+  				1: 'var(--bg-surface-1)',
+  				2: 'var(--bg-surface-2)',
+  				3: 'var(--bg-surface-3)'
+  			},
+  			ink: {
+  				primary: 'var(--text-primary)',
+  				secondary: 'var(--text-secondary)',
+  				muted: 'var(--text-muted)'
+  			},
+  			silver: 'var(--accent-silver)',
   			chart: {
   				'1': 'hsl(var(--chart-1))',
   				'2': 'hsl(var(--chart-2))',

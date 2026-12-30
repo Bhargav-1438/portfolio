@@ -184,9 +184,9 @@ export const projects = [
     ],
     status: 'Prototype',
     challenges:
-      'Designing an approachable experience that feels supportive without presenting itself as a replacement for human relationships or professional mental-health care.'
+      'Designing an approachable experience that feels supportive without presenting itself as a replacement for human relationships or professional mental-health care.',
     impact:
-      'Built an AI-assisted emotional well-being prototype with reflective conversations, journaling and guided calm activities.'
+      'Built an AI-assisted emotional well-being prototype with reflective conversations, journaling and guided calm activities.',
     github: 'https://github.com/Bhargav-1438/EchoSoul',
     demo: 'https://echo-soul-4c0797d1.base44.app',
     images: [

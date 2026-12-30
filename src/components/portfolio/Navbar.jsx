@@ -25,12 +25,14 @@ export default function Navbar() {
   const handleClick = (href) => {
     setMobileOpen(false);
     const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (el) el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
   };
 
   return (
     <>
       <motion.nav
+        aria-label="Primary navigation"
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -41,8 +43,13 @@ export default function Navbar() {
         }`}
       >
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 flex items-center justify-between h-16">
-          <button onClick={() => handleClick('#hero')} className="flex items-center gap-2">
-            <Globe className="w-5 h-5 text-white/70" strokeWidth={1.5} />
+          <button
+            type="button"
+            onClick={() => handleClick('#hero')}
+            aria-label="Scroll to top"
+            className="flex items-center gap-2 text-white/70 hover:text-white transition-colors duration-200"
+          >
+            <Globe className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
           </button>
 
           <div className="hidden md:flex items-center gap-8">
@@ -58,10 +65,13 @@ export default function Navbar() {
           </div>
 
           <button
+            type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden text-white/70"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            className="md:hidden text-white/70 hover:text-white transition-colors duration-200"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
           </button>
         </div>
       </motion.nav>

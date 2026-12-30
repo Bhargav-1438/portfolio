@@ -5,10 +5,10 @@ const WORKING_IMG = '/images/working.png';
 
 export default function VisionSection() {
   return (
-    <section id="vision" className="relative bg-black py-[15vh] md:py-[20vh] overflow-hidden">
+    <section id="vision" className="relative bg-black py-24 md:py-32 overflow-hidden">
       {/* section number removed — handled by SideNav */}
 
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:pl-32">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           {/* "A MAN" + small text */}
           <div className="md:col-span-5">
@@ -24,7 +24,7 @@ export default function VisionSection() {
 
           <div className="md:col-span-7">
             <FadeIn delay={0.1}>
-              <p className="font-body text-sm text-white/60 leading-relaxed max-w-md">
+              <p className="font-body text-sm text-ink-secondary leading-relaxed max-w-md">
                 I enjoy taking ideas from an early sketch to a working product. I care about the engineering underneath — data pipelines, APIs, retrieval systems and the details that make software reliable — as much as the experience people see.
               </p>
             </FadeIn>

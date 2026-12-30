@@ -4,7 +4,6 @@ import ParallaxImage from './ParallaxImage';
 const TABLET_IMG = '/images/tablet.png';
 const LAPTOP_IMG = '/images/laptop.png';
 const SKETCH_IMG = '/images/sketch.jpg';
-const EXECUTION_IMG = '/images/execution.png';
 
 const steps = [
   {
@@ -31,12 +30,12 @@ const steps = [
 
 export default function ProcessSection() {
   return (
-    <section id="process" className="relative bg-black py-[15vh] md:py-[20vh]">
+    <section id="process" className="relative bg-black py-24 md:py-32">
       {/* section number removed — handled by SideNav */}
 
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:pl-32">
         {/* Row 1: Steps 01 & 02 */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 mb-20 md:mb-32">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 mb-16 md:mb-24">
           <FadeIn className="md:col-span-3">
             <ParallaxImage
               src={TABLET_IMG}
@@ -77,7 +76,7 @@ export default function ProcessSection() {
         </div>
 
         {/* Row 2: Steps 03 & 04 */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 mb-20 md:mb-32">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
           <div className="md:col-start-2 md:col-span-3 flex flex-col justify-center order-2 md:order-1">
             <FadeIn>
               <span className="font-heading italic text-white/30" style={{ fontSize: 'clamp(2rem, 5vw, 4rem)' }}>03</span>
